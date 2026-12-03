@@ -5,6 +5,7 @@ import ru.yandex.practicum.collector.model.hub.DeviceAddedEvent;
 import ru.yandex.practicum.collector.model.hub.HubEvent;
 import ru.yandex.practicum.collector.model.hub.HubEventType;
 import ru.yandex.practicum.collector.service.KafkaAvroEventProducer;
+import ru.yandex.practicum.collector.service.KafkaEventProperties;
 import ru.yandex.practicum.kafka.telemetry.event.DeviceAddedEventAvro;
 import ru.yandex.practicum.kafka.telemetry.event.DeviceTypeAvro;
 
@@ -12,8 +13,8 @@ import ru.yandex.practicum.kafka.telemetry.event.DeviceTypeAvro;
 @Component(value = "DEVICE_ADDED")
 public class DeviceAddedEventHandler extends BaseHubEventHandler<DeviceAddedEventAvro> {
 
-    public DeviceAddedEventHandler(KafkaAvroEventProducer producer) {
-        super(producer);
+    public DeviceAddedEventHandler(KafkaAvroEventProducer producer, KafkaEventProperties properties) {
+        super(producer, properties);
     }
 
     @Override

@@ -15,17 +15,21 @@ public class EventAvroSerializer implements Serializer<SpecificRecordBase> {
 
     private final EncoderFactory encoderFactory = EncoderFactory.get();
 
+    @Override
     public byte[] serialize(String topic, SpecificRecordBase data) {
         BinaryEncoder encoder;
 
+        if (data == null) {
+            return null;
+        }
+
         try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-            if (data != null) {
-                DatumWriter<SpecificRecordBase> writer = new SpecificDatumWriter<>(data.getSchema());
-                encoder = encoderFactory.binaryEncoder(out, null);
-                writer.write(data, encoder);
-                encoder.flush();
-            }
+            DatumWriter<SpecificRecordBase> writer = new SpecificDatumWriter<>(data.getSchema());
+            encoder = encoderFactory.binaryEncoder(out, null);
+            writer.write(data, encoder);
+            encoder.flush();
             return out.toByteArray();
+
         } catch (IOException ex) {
             throw new SerializationException("Ошибка сериализации данных для топика [" + topic + "]", ex);
         }

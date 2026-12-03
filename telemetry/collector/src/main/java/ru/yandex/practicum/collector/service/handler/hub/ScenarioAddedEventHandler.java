@@ -3,6 +3,7 @@ package ru.yandex.practicum.collector.service.handler.hub;
 import org.springframework.stereotype.Component;
 import ru.yandex.practicum.collector.model.hub.*;
 import ru.yandex.practicum.collector.service.KafkaAvroEventProducer;
+import ru.yandex.practicum.collector.service.KafkaEventProperties;
 import ru.yandex.practicum.kafka.telemetry.event.*;
 
 import java.util.List;
@@ -10,8 +11,8 @@ import java.util.List;
 @Component(value = "SCENARIO_ADDED")
 public class ScenarioAddedEventHandler extends BaseHubEventHandler<ScenarioAddedEventAvro> {
 
-    public ScenarioAddedEventHandler(KafkaAvroEventProducer producer) {
-        super(producer);
+    public ScenarioAddedEventHandler(KafkaAvroEventProducer producer, KafkaEventProperties properties) {
+        super(producer, properties);
     }
 
     @Override

@@ -5,13 +5,14 @@ import ru.yandex.practicum.collector.model.sensor.LightSensorEvent;
 import ru.yandex.practicum.collector.model.sensor.SensorEvent;
 import ru.yandex.practicum.collector.model.sensor.SensorEventType;
 import ru.yandex.practicum.collector.service.KafkaAvroEventProducer;
+import ru.yandex.practicum.collector.service.KafkaEventProperties;
 import ru.yandex.practicum.kafka.telemetry.event.LightSensorAvro;
 
 @Component(value = "LIGHT_SENSOR_EVENT")
 public class LightSensorEventHandler extends BaseSensorEventHandler<LightSensorAvro> {
 
-    public LightSensorEventHandler(KafkaAvroEventProducer producer) {
-        super(producer);
+    public LightSensorEventHandler(KafkaAvroEventProducer producer, KafkaEventProperties properties) {
+        super(producer, properties);
     }
 
     @Override

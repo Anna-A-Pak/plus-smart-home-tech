@@ -5,13 +5,14 @@ import ru.yandex.practicum.collector.model.sensor.SensorEvent;
 import ru.yandex.practicum.collector.model.sensor.SensorEventType;
 import ru.yandex.practicum.collector.model.sensor.SwitchSensorEvent;
 import ru.yandex.practicum.collector.service.KafkaAvroEventProducer;
+import ru.yandex.practicum.collector.service.KafkaEventProperties;
 import ru.yandex.practicum.kafka.telemetry.event.SwitchSensorAvro;
 
 @Component(value = "SWITCH_SENSOR_EVENT")
 public class SwitchSensorEventHandler extends BaseSensorEventHandler<SwitchSensorAvro> {
 
-    public SwitchSensorEventHandler(KafkaAvroEventProducer producer) {
-        super(producer);
+    public SwitchSensorEventHandler(KafkaAvroEventProducer producer, KafkaEventProperties properties) {
+        super(producer, properties);
     }
 
     @Override

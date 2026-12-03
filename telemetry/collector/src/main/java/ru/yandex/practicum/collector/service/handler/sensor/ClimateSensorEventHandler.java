@@ -5,13 +5,14 @@ import ru.yandex.practicum.collector.model.sensor.ClimateSensorEvent;
 import ru.yandex.practicum.collector.model.sensor.SensorEvent;
 import ru.yandex.practicum.collector.model.sensor.SensorEventType;
 import ru.yandex.practicum.collector.service.KafkaAvroEventProducer;
+import ru.yandex.practicum.collector.service.KafkaEventProperties;
 import ru.yandex.practicum.kafka.telemetry.event.ClimateSensorAvro;
 
 @Component(value = "CLIMATE_SENSOR_EVENT")
 public class ClimateSensorEventHandler extends BaseSensorEventHandler<ClimateSensorAvro> {
 
-    public ClimateSensorEventHandler(KafkaAvroEventProducer producer) {
-        super(producer);
+    public ClimateSensorEventHandler(KafkaAvroEventProducer producer, KafkaEventProperties properties) {
+        super(producer, properties);
     }
 
     @Override
