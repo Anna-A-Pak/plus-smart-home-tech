@@ -1,14 +1,13 @@
 package ru.yandex.practicum.collector.service.handler.sensor;
 
 import org.springframework.stereotype.Component;
-import ru.yandex.practicum.collector.model.sensor.MotionSensorEvent;
-import ru.yandex.practicum.collector.model.sensor.SensorEvent;
-import ru.yandex.practicum.collector.model.sensor.SensorEventType;
 import ru.yandex.practicum.collector.service.KafkaAvroEventProducer;
 import ru.yandex.practicum.collector.service.KafkaEventProperties;
+import ru.yandex.practicum.grpc.telemetry.event.MotionSensorProto;
+import ru.yandex.practicum.grpc.telemetry.event.SensorEventProto;
 import ru.yandex.practicum.kafka.telemetry.event.MotionSensorAvro;
 
-@Component(value = "MOTION_SENSOR_EVENT")
+@Component(value = "MOTION_SENSOR")
 public class MotionSensorEventHandler extends BaseSensorEventHandler<MotionSensorAvro> {
 
     public MotionSensorEventHandler(KafkaAvroEventProducer producer, KafkaEventProperties properties) {
@@ -16,18 +15,18 @@ public class MotionSensorEventHandler extends BaseSensorEventHandler<MotionSenso
     }
 
     @Override
-    public SensorEventType getType() {
-        return SensorEventType.MOTION_SENSOR_EVENT;
+    public SensorEventProto.PayloadCase getType() {
+        return SensorEventProto.PayloadCase.MOTION_SENSOR;
     }
 
     @Override
-    public MotionSensorAvro fillPayload(SensorEvent event) {
-        MotionSensorEvent motionSensorEvent = (MotionSensorEvent) event;
+    public MotionSensorAvro fillPayload(SensorEventProto event) {
+        MotionSensorProto motionSensorProto = event.getMotionSensor();
 
         return MotionSensorAvro.newBuilder()
-                .setMotion(motionSensorEvent.getMotion())
-                .setLinkQuality(motionSensorEvent.getLinkQuality())
-                .setVoltage(motionSensorEvent.getVoltage())
+                .setMotion(motionSensorProto.getMotion())
+                .setLinkQuality(motionSensorProto.getLinkQuality())
+                .setVoltage(motionSensorProto.getVoltage())
                 .build();
 
     }

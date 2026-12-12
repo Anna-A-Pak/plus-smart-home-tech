@@ -1,14 +1,13 @@
 package ru.yandex.practicum.collector.service.handler.sensor;
 
 import org.springframework.stereotype.Component;
-import ru.yandex.practicum.collector.model.sensor.SensorEvent;
-import ru.yandex.practicum.collector.model.sensor.SensorEventType;
-import ru.yandex.practicum.collector.model.sensor.SwitchSensorEvent;
 import ru.yandex.practicum.collector.service.KafkaAvroEventProducer;
 import ru.yandex.practicum.collector.service.KafkaEventProperties;
+import ru.yandex.practicum.grpc.telemetry.event.SensorEventProto;
+import ru.yandex.practicum.grpc.telemetry.event.SwitchSensorProto;
 import ru.yandex.practicum.kafka.telemetry.event.SwitchSensorAvro;
 
-@Component(value = "SWITCH_SENSOR_EVENT")
+@Component(value = "SWITCH_SENSOR")
 public class SwitchSensorEventHandler extends BaseSensorEventHandler<SwitchSensorAvro> {
 
     public SwitchSensorEventHandler(KafkaAvroEventProducer producer, KafkaEventProperties properties) {
@@ -16,16 +15,16 @@ public class SwitchSensorEventHandler extends BaseSensorEventHandler<SwitchSenso
     }
 
     @Override
-    public SensorEventType getType() {
-        return SensorEventType.SWITCH_SENSOR_EVENT;
+    public SensorEventProto.PayloadCase getType() {
+        return SensorEventProto.PayloadCase.SWITCH_SENSOR;
     }
 
     @Override
-    public SwitchSensorAvro fillPayload(SensorEvent event) {
-        SwitchSensorEvent switchSensorEvent = (SwitchSensorEvent) event;
+    public SwitchSensorAvro fillPayload(SensorEventProto event) {
+        SwitchSensorProto switchSensorProto = event.getSwitchSensor();
 
         return SwitchSensorAvro.newBuilder()
-                .setState(switchSensorEvent.getState())
+                .setState(switchSensorProto.getState())
                 .build();
 
     }
