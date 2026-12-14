@@ -1,0 +1,13 @@
+kafka:
+  bootstrap-servers: "localhost:9092"
+  consumer:
+    group-id: "aggregator"
+    key-deserializer-class: "org.apache.kafka.common.serialization.StringDeserializer"
+    value-deserializer-class: "ru.yandex.practicum.aggregator.service.deserializer.SensorEventDeserializer"
+    enable-auto-commit: false
+  producer:
+    key-serializer-class: "org.apache.kafka.common.serialization.StringSerializer"
+    value-serializer-class: "ru.yandex.practicum.kafka.serializer.EventAvroSerializer"
+  telemetry:
+    sensors: "telemetry.sensors.v1"
+    snapshots: "telemetry.snapshots.v1"
