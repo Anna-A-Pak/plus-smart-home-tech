@@ -1,14 +1,13 @@
 package ru.yandex.practicum.collector.service.handler.sensor;
 
 import org.springframework.stereotype.Component;
-import ru.yandex.practicum.collector.model.sensor.ClimateSensorEvent;
-import ru.yandex.practicum.collector.model.sensor.SensorEvent;
-import ru.yandex.practicum.collector.model.sensor.SensorEventType;
 import ru.yandex.practicum.collector.service.KafkaAvroEventProducer;
 import ru.yandex.practicum.collector.service.KafkaEventProperties;
+import ru.yandex.practicum.grpc.telemetry.event.ClimateSensorProto;
+import ru.yandex.practicum.grpc.telemetry.event.SensorEventProto;
 import ru.yandex.practicum.kafka.telemetry.event.ClimateSensorAvro;
 
-@Component(value = "CLIMATE_SENSOR_EVENT")
+@Component(value = "CLIMATE_SENSOR")
 public class ClimateSensorEventHandler extends BaseSensorEventHandler<ClimateSensorAvro> {
 
     public ClimateSensorEventHandler(KafkaAvroEventProducer producer, KafkaEventProperties properties) {
@@ -16,18 +15,17 @@ public class ClimateSensorEventHandler extends BaseSensorEventHandler<ClimateSen
     }
 
     @Override
-    public SensorEventType getType() {
-        return SensorEventType.CLIMATE_SENSOR_EVENT;
+    public SensorEventProto.PayloadCase getType() {
+        return SensorEventProto.PayloadCase.CLIMATE_SENSOR;
     }
 
     @Override
-    public ClimateSensorAvro fillPayload(SensorEvent event) {
-        ClimateSensorEvent climateSensorEvent = (ClimateSensorEvent) event;
-
+    public ClimateSensorAvro fillPayload(SensorEventProto event) {
+        ClimateSensorProto climateSensorProto = event.getClimateSensor();
         return ClimateSensorAvro.newBuilder()
-                .setHumidity(climateSensorEvent.getHumidity())
-                .setCo2Level(climateSensorEvent.getCo2Level())
-                .setTemperatureC(climateSensorEvent.getTemperatureC())
+                .setHumidity(climateSensorProto.getHumidity())
+                .setCo2Level(climateSensorProto.getCo2Level())
+                .setTemperatureC(climateSensorProto.getTemperatureC())
                 .build();
 
     }

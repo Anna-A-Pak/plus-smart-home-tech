@@ -1,11 +1,10 @@
 package ru.yandex.practicum.collector.service.handler.hub;
 
 import org.springframework.stereotype.Component;
-import ru.yandex.practicum.collector.model.hub.HubEvent;
-import ru.yandex.practicum.collector.model.hub.HubEventType;
-import ru.yandex.practicum.collector.model.hub.ScenarioRemovedEvent;
 import ru.yandex.practicum.collector.service.KafkaAvroEventProducer;
 import ru.yandex.practicum.collector.service.KafkaEventProperties;
+import ru.yandex.practicum.grpc.telemetry.event.HubEventProto;
+import ru.yandex.practicum.grpc.telemetry.event.ScenarioRemovedEventProto;
 import ru.yandex.practicum.kafka.telemetry.event.ScenarioRemovedEventAvro;
 
 @Component(value = "SCENARIO_REMOVED")
@@ -16,16 +15,16 @@ public class ScenarioRemovedEventHandler extends BaseHubEventHandler<ScenarioRem
     }
 
     @Override
-    public HubEventType getType() {
-        return HubEventType.SCENARIO_REMOVED;
+    public HubEventProto.PayloadCase getType() {
+        return HubEventProto.PayloadCase.SCENARIO_REMOVED;
     }
 
     @Override
-    public ScenarioRemovedEventAvro fillPayload(HubEvent event) {
-        ScenarioRemovedEvent scenarioRemovedEvent = (ScenarioRemovedEvent) event;
+    public ScenarioRemovedEventAvro fillPayload(HubEventProto event) {
+        ScenarioRemovedEventProto scenarioRemovedEventProto = event.getScenarioRemoved();
 
         return ScenarioRemovedEventAvro.newBuilder()
-                .setName(scenarioRemovedEvent.getName())
+                .setName(scenarioRemovedEventProto.getName())
                 .build();
 
     }

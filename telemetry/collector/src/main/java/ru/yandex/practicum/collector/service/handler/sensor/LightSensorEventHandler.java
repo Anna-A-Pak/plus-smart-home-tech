@@ -1,14 +1,13 @@
 package ru.yandex.practicum.collector.service.handler.sensor;
 
 import org.springframework.stereotype.Component;
-import ru.yandex.practicum.collector.model.sensor.LightSensorEvent;
-import ru.yandex.practicum.collector.model.sensor.SensorEvent;
-import ru.yandex.practicum.collector.model.sensor.SensorEventType;
 import ru.yandex.practicum.collector.service.KafkaAvroEventProducer;
 import ru.yandex.practicum.collector.service.KafkaEventProperties;
+import ru.yandex.practicum.grpc.telemetry.event.LightSensorProto;
+import ru.yandex.practicum.grpc.telemetry.event.SensorEventProto;
 import ru.yandex.practicum.kafka.telemetry.event.LightSensorAvro;
 
-@Component(value = "LIGHT_SENSOR_EVENT")
+@Component(value = "LIGHT_SENSOR")
 public class LightSensorEventHandler extends BaseSensorEventHandler<LightSensorAvro> {
 
     public LightSensorEventHandler(KafkaAvroEventProducer producer, KafkaEventProperties properties) {
@@ -16,17 +15,17 @@ public class LightSensorEventHandler extends BaseSensorEventHandler<LightSensorA
     }
 
     @Override
-    public SensorEventType getType() {
-        return SensorEventType.LIGHT_SENSOR_EVENT;
+    public SensorEventProto.PayloadCase getType() {
+        return SensorEventProto.PayloadCase.LIGHT_SENSOR;
     }
 
     @Override
-    public LightSensorAvro fillPayload(SensorEvent event) {
-        LightSensorEvent lightSensorEvent = (LightSensorEvent) event;
+    public LightSensorAvro fillPayload(SensorEventProto event) {
+        LightSensorProto lightSensorProto = event.getLightSensor();
 
         return LightSensorAvro.newBuilder()
-                .setLuminosity(lightSensorEvent.getLuminosity())
-                .setLinkQuality(lightSensorEvent.getLinkQuality())
+                .setLuminosity(lightSensorProto.getLuminosity())
+                .setLinkQuality(lightSensorProto.getLinkQuality())
                 .build();
 
     }

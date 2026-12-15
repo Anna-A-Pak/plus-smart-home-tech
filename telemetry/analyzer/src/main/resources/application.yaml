@@ -1,0 +1,34 @@
+spring.sql.init.mode: always
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/telemetry_analyzer
+    username: dbuser
+    password: "12345"
+
+grpc:
+  client:
+    hub-router:
+      address: 'static://localhost:59090'
+      enableKeepAlive: true
+      keepAliveWithoutCalls: true
+      negotiationType: plaintext
+
+kafka:
+  bootstrap-servers: "localhost:9092"
+  consumer:
+    hub:
+      group-id: "analyzer-hub"
+      key-deserializer-class: "org.apache.kafka.common.serialization.StringDeserializer"
+      value-deserializer-class: "ru.yandex.practicum.analyzer.deserializer.HubEventDeserializer"
+      enable-auto-commit: false
+      poll-timeout: 1s
+    snapshot:
+      group-id: "analyzer-snapshot"
+      key-deserializer-class: "org.apache.kafka.common.serialization.StringDeserializer"
+      value-deserializer-class: "ru.yandex.practicum.analyzer.deserializer.SnapshotDeserializer"
+      enable-auto-commit: false
+      poll-timeout: 1s
+  telemetry:
+    hubs: "telemetry.hubs.v1"
+    snapshots: "telemetry.snapshots.v1"
