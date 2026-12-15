@@ -11,7 +11,7 @@ import org.apache.kafka.clients.producer.ProducerRecord;
 import org.apache.kafka.common.TopicPartition;
 import org.apache.kafka.common.errors.WakeupException;
 import org.springframework.stereotype.Component;
-import ru.yandex.practicum.aggregator.service.config.AggregatorKafkaProperties;
+import ru.yandex.practicum.aggregator.config.AggregatorKafkaProperties;
 import ru.yandex.practicum.kafka.telemetry.event.SensorEventAvro;
 
 import org.apache.kafka.clients.consumer.Consumer;

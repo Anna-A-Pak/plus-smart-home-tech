@@ -24,7 +24,16 @@ public class SnapshotAggregator {
 
             if (snapshot.getSensorsState().containsKey(event.getId())) {
                 SensorStateAvro oldState = snapshot.getSensorsState().get(event.getId());
-                if (oldState.getTimestamp().isAfter(event.getTimestamp()) || Objects.equals(oldState.getData(), event.getPayload())) {
+
+                if (Objects.equals(oldState.getData(), event.getPayload())) {
+                    if (oldState.getTimestamp().isBefore(event.getTimestamp())) {
+                        oldState.setTimestamp(event.getTimestamp());
+                    }
+                    return Optional.empty();
+                }
+
+                if (!Objects.equals(oldState.getData(), event.getPayload())
+                        && oldState.getTimestamp().isAfter(event.getTimestamp())) {
                     return Optional.empty();
                 }
             }
