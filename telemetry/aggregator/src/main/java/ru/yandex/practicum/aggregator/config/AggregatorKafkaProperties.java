@@ -2,6 +2,8 @@ package ru.yandex.practicum.aggregator.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
+import java.time.Duration;
+
 @ConfigurationProperties(prefix = "kafka")
 public record AggregatorKafkaProperties(
         String bootstrapServers,
@@ -13,7 +15,8 @@ public record AggregatorKafkaProperties(
             String groupId,
             String keyDeserializerClass,
             String valueDeserializerClass,
-            Boolean enableAutoCommit
+            Boolean enableAutoCommit,
+            Duration pollTimeout
     ) {}
 
     public record Producer(

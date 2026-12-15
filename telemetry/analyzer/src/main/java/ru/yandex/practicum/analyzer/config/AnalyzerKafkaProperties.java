@@ -2,6 +2,8 @@ package ru.yandex.practicum.analyzer.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
+import java.time.Duration;
+
 @ConfigurationProperties(prefix = "kafka")
 public record AnalyzerKafkaProperties(
         String bootstrapServers,
@@ -22,6 +24,7 @@ public record AnalyzerKafkaProperties(
             String groupId,
             String keyDeserializerClass,
             String valueDeserializerClass,
-            Boolean enableAutoCommit
+            Boolean enableAutoCommit,
+            Duration pollTimeout
     ) {}
 }

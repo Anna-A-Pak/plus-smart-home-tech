@@ -14,7 +14,6 @@ import ru.yandex.practicum.analyzer.config.AnalyzerKafkaProperties;
 import ru.yandex.practicum.analyzer.handler.SnapshotHandler;
 import ru.yandex.practicum.kafka.telemetry.event.SensorsSnapshotAvro;
 
-import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 
@@ -35,7 +34,7 @@ public class SnapshotProcessor {
             while (true) {
 
                 ConsumerRecords<String, SensorsSnapshotAvro> records =
-                        consumer.poll(Duration.ofMillis(1000));
+                        consumer.poll(properties.consumer().snapshot().pollTimeout());
 
                 for (ConsumerRecord<String, SensorsSnapshotAvro> record : records) {
 
@@ -46,8 +45,7 @@ public class SnapshotProcessor {
                             record.partition()
                     );
 
-                    OffsetAndMetadata offset =
-                            new OffsetAndMetadata(record.offset() + 1);
+                    OffsetAndMetadata offset = new OffsetAndMetadata(record.offset() + 1);
 
                     consumer.commitSync(Map.of(partition, offset));
                 }

@@ -17,7 +17,6 @@ import ru.yandex.practicum.kafka.telemetry.event.SensorEventAvro;
 import org.apache.kafka.clients.consumer.Consumer;
 import ru.yandex.practicum.kafka.telemetry.event.SensorsSnapshotAvro;
 
-import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -42,7 +41,7 @@ public class AggregationStarter {
 
             while (true) {
 
-                ConsumerRecords<String, SensorEventAvro> records = consumer.poll(Duration.ofMillis(1000));
+                ConsumerRecords<String, SensorEventAvro> records = consumer.poll(properties.consumer().pollTimeout());
 
                 for (ConsumerRecord<String, SensorEventAvro> record : records) {
                     SensorEventAvro sensorEventAvro = record.value();
@@ -67,7 +66,7 @@ public class AggregationStarter {
 
                     offsets.put(
                             new TopicPartition(record.topic(), record.partition()),
-                            new OffsetAndMetadata(record.offset() + 1, "")
+                            new OffsetAndMetadata(record.offset() + 1)
                     );
                 }
 

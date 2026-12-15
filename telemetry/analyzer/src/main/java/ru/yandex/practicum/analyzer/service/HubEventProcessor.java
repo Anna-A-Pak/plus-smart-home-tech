@@ -14,7 +14,6 @@ import ru.yandex.practicum.analyzer.config.AnalyzerKafkaProperties;
 import ru.yandex.practicum.analyzer.handler.HubEventHandler;
 import ru.yandex.practicum.kafka.telemetry.event.HubEventAvro;
 
-import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,7 +36,7 @@ public class HubEventProcessor implements Runnable {
 
             while (true) {
 
-                ConsumerRecords<String, HubEventAvro> records = consumer.poll(Duration.ofMillis(1000));
+                ConsumerRecords<String, HubEventAvro> records = consumer.poll(properties.consumer().hub().pollTimeout());
 
                 for (ConsumerRecord<String, HubEventAvro> record : records) {
 
@@ -45,7 +44,7 @@ public class HubEventProcessor implements Runnable {
 
                     offsets.put(
                             new TopicPartition(record.topic(), record.partition()),
-                            new OffsetAndMetadata(record.offset() + 1, "")
+                            new OffsetAndMetadata(record.offset() + 1)
                     );
                 }
 

@@ -5,6 +5,7 @@ kafka:
     key-deserializer-class: "org.apache.kafka.common.serialization.StringDeserializer"
     value-deserializer-class: "ru.yandex.practicum.aggregator.deserializer.SensorEventDeserializer"
     enable-auto-commit: false
+    poll-timeout: 1s
   producer:
     key-serializer-class: "org.apache.kafka.common.serialization.StringSerializer"
     value-serializer-class: "ru.yandex.practicum.kafka.serializer.EventAvroSerializer"
