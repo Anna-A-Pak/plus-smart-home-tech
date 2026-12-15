@@ -3,7 +3,7 @@ kafka:
   consumer:
     group-id: "aggregator"
     key-deserializer-class: "org.apache.kafka.common.serialization.StringDeserializer"
-    value-deserializer-class: "ru.yandex.practicum.aggregator.service.deserializer.SensorEventDeserializer"
+    value-deserializer-class: "ru.yandex.practicum.aggregator.deserializer.SensorEventDeserializer"
     enable-auto-commit: false
   producer:
     key-serializer-class: "org.apache.kafka.common.serialization.StringSerializer"
